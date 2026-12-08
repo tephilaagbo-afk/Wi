@@ -1,0 +1,109 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --c1: #3b82f6;
+  --c2: #ef4444;
+  --c3: #ffffff;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+body {
+  margin: 0;
+  background: #070e26;
+  color: #e8eefc;
+  font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+
+@layer components {
+  .app-bg {
+    background:
+      radial-gradient(1100px 520px at 8% -8%, rgba(59, 130, 246, 0.38), transparent 60%),
+      radial-gradient(900px 480px at 100% 0%, rgba(232, 185, 35, 0.16), transparent 55%),
+      radial-gradient(900px 600px at 50% 120%, rgba(20, 184, 166, 0.2), transparent 60%),
+      linear-gradient(180deg, #0b1743 0%, #081033 55%, #0a1a4a 100%);
+    min-height: 100vh;
+  }
+  .panel {
+    @apply rounded-2xl border border-white/10 bg-gradient-to-b from-[#183073]/70 to-[#0d1b4d]/85 shadow-lg shadow-black/20 backdrop-blur;
+  }
+  .panel-accent {
+    border-top: 3px solid var(--c1);
+  }
+  .btn {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold transition active:scale-[.98] disabled:pointer-events-none disabled:opacity-40 aria-disabled:opacity-50;
+  }
+  .btn-gold {
+    @apply btn bg-gradient-to-b from-amber-300 to-amber-500 text-slate-900 shadow-md shadow-amber-500/20 hover:brightness-110;
+  }
+  .btn-ghost {
+    @apply btn border border-white/10 bg-white/10 text-white hover:bg-white/15;
+  }
+  .btn-danger {
+    @apply btn border border-red-400/40 bg-red-500/20 text-red-100 hover:bg-red-500/30;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold;
+  }
+  .badge-real {
+    @apply chip bg-emerald-400/15 text-emerald-200 ring-1 ring-emerald-300/30;
+  }
+  .badge-sim {
+    @apply chip bg-amber-400/15 text-amber-200 ring-1 ring-amber-300/30;
+  }
+  .label {
+    @apply text-[11px] font-semibold uppercase tracking-wider text-sky-200/70;
+  }
+  .scroll-x {
+    scrollbar-width: thin;
+  }
+}
+
+@keyframes wave {
+  0%, 100% { transform: translateY(-1.4px); }
+  50% { transform: translateY(1.4px); }
+}
+@keyframes shade {
+  0% { transform: translateX(-30px); }
+  100% { transform: translateX(30px); }
+}
+@keyframes pulse-ring {
+  0% { transform: scale(0.6); opacity: 0.9; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+@keyframes slide-up {
+  from { transform: translateY(24px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes alert-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(251, 146, 60, 0.0); }
+  50% { box-shadow: 0 0 18px 2px rgba(251, 146, 60, 0.45); }
+}
+.wave-slice { animation: wave 2.6s ease-in-out infinite; }
+.shade-move { animation: shade 3.2s linear infinite alternate; }
+.pulse-ring { transform-box: fill-box; transform-origin: center; animation: pulse-ring 1.8s ease-out infinite; }
+.sheet-in { animation: slide-up 0.22s ease-out; }
+.fade-in { animation: fade-in 0.25s ease-out; }
+.alert-glow { animation: alert-glow 2s ease-in-out infinite; }
+
+.no-motion *,
+.no-motion *::before,
+.no-motion *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* Barres de défilement discrètes */
+::-webkit-scrollbar { height: 8px; width: 8px; }
+::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.18); border-radius: 8px; }
